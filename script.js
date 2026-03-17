@@ -1038,21 +1038,6 @@ class SoftExamQuiz {
         this.explanationElement.innerHTML = '';
     }
     
-    // 放烟花函数
-    createFireworks() {
-        const container = document.getElementById('fireworks-container');
-        
-        // 显示"你真棒"文字
-        this.showCongratsText();
-        
-        // 创建多个烟花
-        for (let i = 0; i < 20; i++) {
-            setTimeout(() => {
-                this.createSingleFirework(container);
-            }, i * 100);
-        }
-    }
-    
     // 显示"你真棒"文字
     showCongratsText() {
         const text = document.createElement('div');
@@ -1066,89 +1051,6 @@ class SoftExamQuiz {
                 text.parentNode.removeChild(text);
             }
         }, 2000);
-    }
-    
-    // 创建单个烟花
-    createSingleFirework(container) {
-        // 随机位置
-        const x = Math.random() * 80 + 10; // 限制在屏幕中间80%的宽度
-        const startY = 100; // 从屏幕底部开始
-        const endY = Math.random() * 50 + 10; // 随机上升高度
-        
-        // 随机颜色
-        const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff', '#ff9900', '#9900ff'];
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        
-        // 创建烟花上升效果
-        const firework = document.createElement('div');
-        firework.className = 'firework';
-        firework.style.left = `${x}%`;
-        firework.style.top = `${startY}%`;
-        firework.style.backgroundColor = color;
-        firework.style.width = '10px';
-        firework.style.height = '10px';
-        firework.style.borderRadius = '50%';
-        firework.style.transition = 'top 1s ease-out';
-        container.appendChild(firework);
-        
-        // 烟花上升
-        setTimeout(() => {
-            firework.style.top = `${endY}%`;
-        }, 10);
-        
-        // 上升结束后爆炸
-        setTimeout(() => {
-            // 创建烟花粒子
-            this.createFireworkParticles(container, x, endY, color);
-            
-            // 移除烟花
-            if (firework.parentNode) {
-                firework.parentNode.removeChild(firework);
-            }
-        }, 1000);
-    }
-    
-    // 创建烟花粒子
-    createFireworkParticles(container, x, y, color) {
-        const particleCount = 100; // 每个烟花的粒子数
-        
-        for (let i = 0; i < particleCount; i++) {
-            const particle = document.createElement('div');
-            particle.className = 'firework-particle';
-            particle.style.left = `${x}%`;
-            particle.style.top = `${y}%`;
-            particle.style.backgroundColor = color;
-            
-            // 随机大小
-            const size = Math.random() * 6 + 2;
-            particle.style.width = `${size}px`;
-            particle.style.height = `${size}px`;
-            
-            // 随机方向和距离
-            const angle = (Math.PI * 2 * i) / particleCount + Math.random() * 0.1; // 增加随机性
-            const distance = Math.random() * 200 + 100;
-            const moveX = Math.cos(angle) * distance;
-            const moveY = Math.sin(angle) * distance + Math.random() * 50; // 增加重力效果
-            
-            // 设置动画
-            particle.style.animation = `particle 2.5s ease-out forwards`;
-            particle.style.transform = `translate(0, 0)`;
-            
-            // 添加到容器
-            container.appendChild(particle);
-            
-            // 触发动画
-            setTimeout(() => {
-                particle.style.transform = `translate(${moveX}px, ${moveY}px)`;
-            }, 10);
-            
-            // 动画结束后移除
-            setTimeout(() => {
-                if (particle.parentNode) {
-                    particle.parentNode.removeChild(particle);
-                }
-            }, 2500);
-        }
     }
     
     submitAnswer() {
@@ -1172,8 +1074,8 @@ class SoftExamQuiz {
                 <div class="explanation-content">${question.explanation}</div>
             `;
             this.correctCount++;
-            // 放烟花庆祝
-            this.createFireworks();
+            // 显示"你真棒"文字
+            this.showCongratsText();
         } else {
             explanationHTML = `
                 <div class="explanation-header wrong">回答错误！</div>
