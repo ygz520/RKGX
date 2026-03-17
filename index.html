@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软考高项刷题小程序</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>软考高项刷题小程序</h1>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-label">当前分数</div>
+                <div class="stat-value" id="score">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">已答题数</div>
+                <div class="stat-value" id="answered">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">正确率</div>
+                <div class="stat-value" id="accuracy">0%</div>
+            </div>
+        </div>
+        
+        <div class="category-selector">
+            <button class="category-btn active" data-category="all">全部</button>
+            <button class="category-btn" data-category="scope">项目范围管理</button>
+            <button class="category-btn" data-category="time">项目时间管理</button>
+            <button class="category-btn" data-category="cost">项目成本管理</button>
+            <button class="category-btn" data-category="quality">项目质量管理</button>
+            <button class="category-btn" data-category="hr">项目人力资源管理</button>
+            <button class="category-btn" data-category="communication">项目沟通管理</button>
+            <button class="category-btn" data-category="risk">项目风险管理</button>
+            <button class="category-btn" data-category="procurement">项目采购管理</button>
+            <button class="category-btn" data-category="stakeholder">项目干系人管理</button>
+            <button class="category-btn" data-category="integration">项目整合管理</button>
+        </div>
+        
+        <div class="question-container">
+            <div class="question-header">
+                <span class="question-number" id="question-number">第1题</span>
+                <span class="question-type" id="question-type">单选题</span>
+            </div>
+            <div class="question-content" id="question-content">
+                加载中...
+            </div>
+            <div class="options-container" id="options-container">
+                <!-- 选项将通过JavaScript动态生成 -->
+            </div>
+            <div class="explanation" id="explanation">
+                <!-- 答案解析将通过JavaScript动态生成 -->
+            </div>
+        </div>
+        
+        <div class="controls-container">
+            <button class="control-btn" id="prev-btn">上一题</button>
+            <button class="control-btn" id="submit-btn">提交答案</button>
+            <button class="control-btn" id="next-btn">下一题</button>
+            <button class="control-btn" id="reset-btn">重置练习</button>
+        </div>
+        
+        <div class="wrong-questions">
+            <h3>错题记录</h3>
+            <ul id="wrong-list">
+                <!-- 错题将通过JavaScript动态生成 -->
+            </ul>
+        </div>
+        
+        <!-- 烟花容器 -->
+        <div id="fireworks-container"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
