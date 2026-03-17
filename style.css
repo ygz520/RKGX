@@ -31,27 +31,41 @@ h1 {
 
 .stats-container {
     display: flex;
-    justify-content: space-around;
-    margin-bottom: 30px;
+    justify-content: space-between;
+    margin-bottom: 15px;
     background-color: #f8f9fa;
-    padding: 20px;
+    padding: 8px;
     border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
 }
 
 .stat-box {
+    flex: 1;
     text-align: center;
+    padding: 0 3px;
+    min-width: 0;
 }
 
 .stat-label {
-    font-size: 14px;
+    font-size: 10px;
     color: #666;
-    margin-bottom: 5px;
+    margin-bottom: 2px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .stat-value {
-    font-size: 24px;
+    font-size: 14px;
     font-weight: bold;
     color: #2c3e50;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .category-selector {
@@ -407,38 +421,187 @@ h1 {
 
 @media (max-width: 480px) {
     body {
-        padding: 10px;
+        padding: 5px;
+        font-size: 14px;
     }
     
     .container {
-        padding: 15px;
+        padding: 10px;
+        width: 100%;
+        box-sizing: border-box;
     }
     
     h1 {
-        font-size: 24px;
+        font-size: 20px;
+        margin: 10px 0;
+        text-align: center;
+    }
+    
+    .stats-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .stat-box {
+        width: 100%;
+        padding: 10px;
+    }
+    
+    .category-selector {
+        flex-wrap: wrap;
+        gap: 5px;
+        margin: 10px 0;
+    }
+    
+    .category-btn {
+        padding: 6px 10px;
+        font-size: 12px;
+        margin: 0;
+    }
+    
+    .question-container {
+        padding: 15px;
+        margin: 10px 0;
+    }
+    
+    .question-header {
+        margin-bottom: 10px;
+    }
+    
+    .question-number {
+        font-size: 14px;
+    }
+    
+    .question-type {
+        font-size: 12px;
     }
     
     .question-content {
-        font-size: 16px;
+        font-size: 15px;
+        margin-bottom: 15px;
+        line-height: 1.4;
+    }
+    
+    .options-container {
+        gap: 8px;
+    }
+    
+    .option {
+        margin-bottom: 8px;
     }
     
     .option label {
+        font-size: 13px;
+        padding: 10px;
+    }
+    
+    .explanation {
+        margin-top: 15px;
+        padding: 12px;
+    }
+    
+    .explanation-header {
         font-size: 14px;
+        padding: 8px;
+    }
+    
+    .explanation-content {
+        font-size: 13px;
+        padding: 10px;
+    }
+    
+    .controls-container {
+        flex-direction: column;
+        gap: 8px;
+        margin: 15px 0;
+    }
+    
+    .control-btn {
+        padding: 10px;
+        font-size: 14px;
+        width: 100%;
+    }
+    
+    .wrong-questions {
+        margin-top: 15px;
+    }
+    
+    .wrong-questions h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+    
+    #wrong-list {
+        padding-left: 20px;
+    }
+    
+    #wrong-list li {
+        font-size: 13px;
+        margin-bottom: 8px;
     }
     
     .result-container {
         padding: 15px;
+        margin: 15px 0;
+    }
+    
+    .result-container h2 {
+        font-size: 20px;
+        margin-bottom: 15px;
     }
     
     .result-stats {
         padding: 15px;
+        margin-bottom: 20px;
+    }
+    
+    .result-stats p {
+        margin: 6px 0;
+        font-size: 14px;
     }
     
     .wrong-questions-detail {
         padding: 15px;
+        margin-bottom: 20px;
     }
     
     .wrong-question-item {
-        padding: 10px;
+        padding: 12px;
+        margin-bottom: 12px;
+    }
+    
+    .wrong-question-item h4 {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    
+    .wrong-question-item p {
+        font-size: 13px;
+        margin: 6px 0;
+    }
+    
+    .restart-button {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+    
+    .congrats-text {
+        font-size: 48px;
+        text-shadow: 0 0 20px #ffd700, 0 0 40px #ffd700, 0 0 60px #ffd700;
+    }
+    
+    @keyframes congrats {
+        0% {
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: translate(-50%, -50%) scale(1.1);
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 0;
+        }
     }
 }
